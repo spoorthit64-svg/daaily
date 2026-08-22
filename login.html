@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In - Dayflow HRMS</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="auth-wrapper">
+  <div class="auth-card">
+    <div class="auth-brand">
+      <div class="logo-icon">D</div>
+      <h1>Dayflow</h1>
+      <p><em>Every workday, perfectly aligned.</em></p>
+    </div>
+
+    <!-- Demo Credentials Quick-Fill Pills -->
+    <div class="demo-credentials-box">
+      <strong class="text-main">⚡ Quick Demo Logins (Click to Autofill):</strong>
+      <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.4rem;">
+        <span class="demo-pill" onclick="fillDemo('hr@dayflow.com', 'Admin@123')">🔑 HR Admin (Eleanor)</span>
+        <span class="demo-pill" onclick="fillDemo('alex.morgan@dayflow.com', 'Employee@123')">👤 Employee 1 (Alex)</span>
+        <span class="demo-pill" onclick="fillDemo('sarah.chen@dayflow.com', 'Employee@123')">👤 Employee 2 (Sarah)</span>
+      </div>
+    </div>
+
+    <form id="login-form">
+      <div class="form-group">
+        <label class="form-label" for="login-email">Email Address</label>
+        <input type="email" id="login-email" class="form-control" placeholder="e.g. alex.morgan@dayflow.com" required>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="login-password">Password</label>
+        <div class="password-input-wrapper">
+          <input type="password" id="login-password" class="form-control" placeholder="••••••••" required>
+          <button type="button" class="password-toggle-btn" data-target="login-password" title="Show password">
+            <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <button type="submit" id="btn-login-submit" class="btn btn-primary" style="width:100%; margin-top:0.5rem; padding:0.75rem;">
+        Sign In to Dayflow
+      </button>
+    </form>
+
+    <div style="text-align:center; margin-top:1.5rem; font-size:0.85rem; color:var(--text-muted);">
+      Don't have an account? <a href="signup.html" class="font-semibold text-primary">Register new staff</a>
+    </div>
+
+    <div style="text-align:center; margin-top:1rem;">
+      <a href="index.html" class="text-xs text-muted">← Back to Homepage</a>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+
+  <script src="js/auth.js"></script>
+  <script>
+    redirectIfLoggedIn();
+
+    function fillDemo(email, pass) {
+      document.getElementById('login-email').value = email;
+      document.getElementById('login-password').value = pass;
+    }
+
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value.trim();
+      const password = document.getElementById('login-password').value;
+      const submitBtn = document.getElementById('btn-login-submit');
+
+      try {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Authenticating...';
+
+        const res = await fetch(`${API_BASE}/auth/login`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+
+        const data = await res.json();
+
+        if (data.success) {
+          setSession(data.token, data.user);
+          showToast(`Welcome back, ${data.user.full_name}!`, 'success');
+
+          setTimeout(() => {
+            if (data.user.role === 'HR') {
+              window.location.href = 'admin-dashboard.html';
+            } else {
+              window.location.href = 'employee-dashboard.html';
+            }
+          }, 600);
+        } else {
+          showToast(data.message || 'Invalid email or password', 'danger');
+        }
+      } catch (err) {
+        showToast('Server error during sign in. Check backend status.', 'danger');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Sign In to Dayflow';
+      }
+    });
+  </script>
+</body>
+</html>

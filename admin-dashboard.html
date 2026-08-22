@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin & HR Dashboard - Dayflow HRMS</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="sidebar-logo-icon">D</div>
+        <div>
+          <h2>Dayflow</h2>
+          <p>Admin & HR Suite</p>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-title">Administration</div>
+        <a href="admin-dashboard.html" class="nav-item active">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+          HR Dashboard
+        </a>
+        <a href="profile.html" class="nav-item">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          Employee Profiles
+        </a>
+        <a href="attendance.html" class="nav-item">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          Manage Attendance
+        </a>
+        <a href="leave.html" class="nav-item">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          Leave Approvals
+        </a>
+        <a href="payroll.html" class="nav-item">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          Payroll & Structure
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-mini-profile">
+          <img src="" class="avatar user-avatar-display" alt="">
+          <div>
+            <div class="user-mini-name user-name-display">Loading...</div>
+            <div class="user-mini-role user-role-display">HR Administrator</div>
+          </div>
+        </div>
+        <button class="btn btn-secondary btn-sm logout-btn" title="Logout" style="padding:0.4rem; border:none; background:transparent; color:#94a3b8;">
+          <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Topbar Header -->
+      <header class="topbar">
+        <div style="display:flex; align-items:center; gap:1rem;">
+          <button class="mobile-toggle">
+            <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+          <div class="page-title">
+            <h1>HR & People Operations Control</h1>
+            <p>Full executive oversight over onboarding, attendance, approvals, and payroll</p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button id="btn-open-add-emp" class="btn btn-primary btn-sm">
+            ➕ Onboard Employee
+          </button>
+          <button class="btn btn-danger btn-sm logout-btn">Log Out</button>
+        </div>
+      </header>
+
+      <!-- Content Body -->
+      <div class="content-body">
+        
+        <!-- KPI Metrics Grid -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon primary">👥</div>
+            <div>
+              <div class="stat-value" id="stat-total-employees">0</div>
+              <div class="stat-label">Total Employees</div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon success">⏱️</div>
+            <div>
+              <div class="stat-value" id="stat-present-today">0</div>
+              <div class="stat-label">Checked In Today</div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon info">🌴</div>
+            <div>
+              <div class="stat-value" id="stat-on-leave-today">0</div>
+              <div class="stat-label">On Leave Today</div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon warning">📝</div>
+            <div>
+              <div class="stat-value" id="stat-pending-approvals">0</div>
+              <div class="stat-label">Pending Leave Requests</div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon danger">💵</div>
+            <div>
+              <div class="stat-value text-sm" id="stat-monthly-payroll">₹0.00</div>
+              <div class="stat-label">Monthly Payroll Outflow</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Two Column Grid for Roster and Pending Approvals -->
+        <div style="display:grid; grid-template-columns: 2fr 1fr; gap:1.5rem; align-items:start;">
+          
+          <!-- Employee Roster Table -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Employee Directory</h3>
+                <p class="text-xs text-muted" style="margin:0;">Switch between employee records or inspect detailed profiles</p>
+              </div>
+              <a href="profile.html" class="btn btn-secondary btn-sm">Full Profile Hub</a>
+            </div>
+
+            <div class="table-responsive">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Employee</th>
+                    <th>ID</th>
+                    <th>Department</th>
+                    <th>Designation</th>
+                    <th>Net Salary</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-employee-table-body">
+                  <tr><td colspan="6" style="text-align:center;" class="text-muted">Loading employee roster...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Pending Approvals Action Hub -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Approval Queue</h3>
+                <p class="text-xs text-muted" style="margin:0;">1-Click fast approvals for pending requests</p>
+              </div>
+              <a href="leave.html" class="text-xs font-semibold text-primary">All Leaves →</a>
+            </div>
+
+            <div id="admin-pending-leaves-container">
+              <div style="text-align:center; padding:1.5rem;" class="text-muted text-sm">Loading pending approvals...</div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal: Onboard Employee -->
+  <div class="modal-overlay" id="add-employee-modal">
+    <div class="modal-card modal-card-lg">
+      <div class="modal-header">
+        <h3 class="modal-title">➕ Onboard New Employee</h3>
+        <button class="modal-close" id="btn-close-add-emp">&times;</button>
+      </div>
+      <form id="add-employee-form">
+        <div class="modal-body">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+            <div class="form-group">
+              <label class="form-label" for="new-emp-id">Employee ID *</label>
+              <input type="text" id="new-emp-id" class="form-control" placeholder="e.g. EMP008" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="new-emp-role">Role *</label>
+              <select id="new-emp-role" class="form-select" required>
+                <option value="Employee">Employee</option>
+                <option value="HR">HR / Administrator</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+            <div class="form-group">
+              <label class="form-label" for="new-emp-name">Full Name *</label>
+              <input type="text" id="new-emp-name" class="form-control" placeholder="e.g. Clara Oswald" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="new-emp-email">Email Address *</label>
+              <input type="email" id="new-emp-email" class="form-control" placeholder="e.g. clara@dayflow.com" required>
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+            <div class="form-group">
+              <label class="form-label" for="new-emp-dept">Department</label>
+              <select id="new-emp-dept" class="form-select">
+                <option value="Engineering">Engineering</option>
+                <option value="Product Design">Product Design</option>
+                <option value="Human Resources">Human Resources</option>
+                <option value="Marketing">Marketing</option>
+                <option value="Finance">Finance</option>
+                <option value="Operations">Operations</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="new-emp-desig">Designation</label>
+              <input type="text" id="new-emp-desig" class="form-control" placeholder="e.g. Frontend Engineer">
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+            <div class="form-group">
+              <label class="form-label" for="new-emp-salary">Base Monthly Salary (₹)</label>
+              <input type="number" id="new-emp-salary" class="form-control" placeholder="5000" min="0">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="new-emp-pass">Initial Login Password *</label>
+              <div class="password-input-wrapper">
+                <input type="password" id="new-emp-pass" class="form-control" placeholder="••••••••" minlength="6" required>
+                <button type="button" class="password-toggle-btn" data-target="new-emp-pass" title="Show password">
+                  <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+            <div class="form-group">
+              <label class="form-label" for="new-emp-phone">Phone Number</label>
+              <input type="text" id="new-emp-phone" class="form-control" placeholder="+1 (555) 000-0000">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="new-emp-address">Address</label>
+              <input type="text" id="new-emp-address" class="form-control" placeholder="City, State">
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="document.getElementById('add-employee-modal').classList.remove('active')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Create Employee Profile</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Switch / Quick View Employee Record -->
+  <div class="modal-overlay" id="switch-employee-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">Employee Quick Inspector</h3>
+        <button class="modal-close" id="btn-close-switch-modal">&times;</button>
+      </div>
+      <div class="modal-body" id="switch-employee-modal-body">
+        Loading...
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
